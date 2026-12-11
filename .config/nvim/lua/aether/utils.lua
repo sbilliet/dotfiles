@@ -1,25 +1,7 @@
 local M = {}
 
 function M.find_root_dir(buf_id)
-    local root_names = { '.git', 'Makefile' }
-    buf_id = buf_id or 0
-
-    if not vim.api.nvim_buf_is_valid(buf_id) then
-        vim.notify("buf_id "..buf_id.." is invalid.", vim.log.levels.ERROR)
-        return
-    end
-
-    local path = vim.api.nvim_buf_get_name(buf_id)
-    if path == '' then return end
-
-    local dir_path = vim.fs.dirname(path)
-    local root_file = vim.fs.find(root_names, { path = dir_path, upward = true })[1]
-    if root_file == nil then return end
-
-    local result = vim.fs.dirname(root_file)
-    result = vim.fs.normalize(vim.fn.fnamemodify(result, ':p')) --convert to full absolute "print path" and clean up
-
-    return result
+    return vim.fs.root(buf_id or 0, { '.gitignore', '.git', 'Makefile' })
 end
 
 -- Toggle between terminal and currently opened buffer
@@ -27,7 +9,7 @@ end
 -- and creates a new terminal if there wasn't one
 vim.g.terminal_window = nil
 function M.toggle_terminal()
-    attach_terminal = function()
+    local attach_terminal = function()
         vim.g.terminal_window = vim.api.nvim_get_current_win()
     end
 
@@ -165,6 +147,18 @@ function M.super_enter()
 end
 
 -- LSP
+-- Opens the definition of the symbol under the cursor in a floating window.
+function M.peek_definition()
+    vim.lsp.buf_request(0, 'textDocument/definition',
+        vim.lsp.util.make_position_params(),
+        function(_, result)
+            if result and not vim.tbl_isempty(result) then
+                vim.lsp.util.preview_location(result[1], { border = 'rounded' })
+            end
+        end
+    )
+end
+
 -- Helper function to request the LSP for a matching file. (i.e. source/header)
 function M.switch_source_header()
     local params = { uri = vim.uri_from_bufnr(0) }

@@ -265,7 +265,7 @@ local keymap = {
         {
             key='<M-F12>',
             mode='n',
-            func="<cmd>TSTextobjectPeekDefinitionCode @class.outer<CR>",
+            func=atu.peek_definition,
             opts={
                 desc="Peek definition",
             }
@@ -543,6 +543,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
 -- Bind global keysets explicitly
 for k, v in pairs(keymap) do
     if k ~= 'Lsp' then
-        atu.bind_keyset(keymap[k], k)
+        atu.bind_keyset(v, k)
     end
 end
