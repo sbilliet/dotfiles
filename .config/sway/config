@@ -6,8 +6,8 @@ set $up k
 set $right l
 set $term alacritty
 set $browser firefox
-set $filemanager nautilus
-set $resourcemon gnome-system-monitor
+set $filemanager caja
+set $resourcemon lxtask
 set $menu wofi --show drun --allow-images --color ~/.color.d/colors.wofi
 set $exec exec --no-startup-id exec fish
 set $opacity 1
@@ -18,7 +18,7 @@ exec /usr/libexec/xfce-polkit
 ### Output configuration
 output * bg ~/.wallpaper fill
 exec kanshi
-exec wlsunset -l 51.5 -L -0.1 -t 2000
+exec wlsunset -l 51.5 -L -0.1 -t 5000
 
 ### Input configuration
 input type:keyboard {
@@ -35,9 +35,9 @@ bindswitch --reload --locked lid:off output $laptopscreen enable
 # your displays after another 300 seconds, and turn your screens back on when
 # resumed. It will also lock your screen before your computer goes to sleep.
 exec swayidle -w \
-         timeout 300 'swaylock -f -c 000000' \
-         timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-         before-sleep 'swaylock -f -c 000000'
+    timeout 300 'gtklock -d' \
+    timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    before-sleep 'gtklock -d'
 
 ### Key bindings
 # Execs
@@ -224,7 +224,6 @@ set $gnome-schema org.gnome.desktop.interface
 
 exec_always {
     # these are gnome defaults, but adding this here for easy reference
-    gsettings set $gnome-schema gtk-theme 'Adwaita'
     gsettings set $gnome-schema icon-theme 'Adwaita'
     gsettings set $gnome-schema cursor-theme 'Adwaita'
     gsettings set $gnome-schema font-name 'Cantarell 11'

@@ -8,7 +8,7 @@ local: #name of the group
       - sway
       - swaybg
       - swayidle
-      - swaylock
+      - gtklock
       - waybar
       - pipewire
       - blueman
@@ -40,4 +40,3 @@ local: #name of the group
     pkgs_flatpaks:
       - com.saivert.pwvucontrol
       - com.discordapp.Discord
-      - com.spotify.Client

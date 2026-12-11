@@ -5,7 +5,7 @@ selected=$(echo -e $entries|wofi --show dmenu -i --width 300 --height 230 --cach
 
 case $selected in
   lock)
-    swaylock -f -c 000000;;
+    gtklock;;
   logout)
     swaymsg exit;;
   suspend)
