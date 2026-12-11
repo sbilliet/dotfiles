@@ -3,7 +3,7 @@ I am using a bare style git repo that stores the git files in a seperate directo
 We will be cloning directly in the home directory:
 ```
 cd ~
-git clone --bare https://github.com/stijnbilliet/dotfiles.git $HOME/dotfiles.git/
+git clone --bare https://github.com/sbilliet/dotfiles.git $HOME/dotfiles.git/
 git --git-dir=$HOME/dotfiles.git/ --work-tree=$HOME checkout
 ```
 
