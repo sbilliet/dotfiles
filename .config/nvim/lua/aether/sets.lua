@@ -88,7 +88,7 @@ vim.diagnostic.config({
 -- Allow execution of !commands in shell (i.e. :!ls runs ls in shell)
 vim.cmd('set shellcmdflag="-c"')
 
--- Set up WSL as shell for nvim terminal
+-- Set up wsl as shell for nvim terminal
 if IS_WINDOWS then
     vim.opt.shell='wsl.exe'
 end
@@ -98,4 +98,5 @@ if vim.g.neovide then
     vim.g.neovide_theme = 'auto'
     vim.g.neovide_cursor_animation_length = 0.02
     vim.g.neovide_scroll_animation_length = 0.10
+    vim.o.guifont = "JetBrainsMonoNL NFM:h13"
 end
