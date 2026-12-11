@@ -1,4 +1,4 @@
--- Set lualine as statusline
+-- Indent guides
 return {
     "lukas-reineke/indent-blankline.nvim",
     main = "ibl",
