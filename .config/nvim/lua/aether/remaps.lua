@@ -512,6 +512,33 @@ local keymap = {
         },
     },
 
+    ['Ai'] = {
+        {
+            key = '<leader>ac',
+            mode = 'n',
+            func = "<cmd>CodeCompanionChat Toggle<cr>",
+            opts = { desc = "[a]i [c]hat" },
+        },
+        {
+            key = '<leader>aa',
+            mode = 'v',
+            func = "<cmd>CodeCompanionChat Add<cr>",
+            opts = { desc = "[a]i [a]dd selection to chat" },
+        },
+        {
+            key = '<leader>ai',
+            mode = { 'n', 'v' },
+            func = "<cmd>CodeCompanion<cr>",
+            opts = { desc = "[a]i [i]nline prompt" },
+        },
+        {
+            key = '<leader>a?',
+            mode = { 'n', 'v' },
+            func = "<cmd>CodeCompanionActions<cr>",
+            opts = { desc = "[a]i [?]actions/prompts" },
+        },
+    },
+
     ['Neovide'] = {
         {
             key={'<C-=>', '<C-kPlus>'},
